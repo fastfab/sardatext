@@ -66,7 +66,7 @@ fun TeletextScreen(now: LocalDateTime? = null) {
             paint.textScaleX = 1f
             val naturalWidth = paint.measureText("M")
             paint.textScaleX = if (naturalWidth > 0f) {
-                (cellWidth / naturalWidth).coerceIn(0.7f, 1.8f)
+                (cellWidth / naturalWidth).coerceIn(0.05f, 1.8f)
             } else {
                 1f
             }
