@@ -1,0 +1,74 @@
+name: update-data
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "pipeline/**"
+      - "public/**"
+      - ".github/workflows/update-data.yml"
+
+concurrency:
+  group: update-data
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pipeline/requirements-dev.txt
+
+      - name: Install dependencies
+        run: pip install -r pipeline/requirements-dev.txt
+
+      - name: Test pipeline
+        run: python -m pytest pipeline/tests -q
+
+      - name: Prepare public directory
+        run: mkdir -p public
+
+      - name: Download previous snapshot
+        run: |
+          url="https://fastfab.github.io/sardatext/snapshot.json?ts=$(date +%s)"
+          if curl -fsSL --max-time 20 "$url" -o public/snapshot.json; then
+            echo "Snapshot precedente scaricato"
+          else
+            echo "Nessuno snapshot precedente disponibile"
+            rm -f public/snapshot.json
+          fi
+
+      - name: Build snapshot
+        run: python -m pipeline.build_snapshot --previous public/snapshot.json --output public/snapshot.json
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v6.0.0
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v5.0.0
+        with:
+          path: public
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5.0.1
