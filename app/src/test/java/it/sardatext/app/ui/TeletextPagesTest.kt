@@ -123,8 +123,10 @@ class TeletextPagesTest {
     @Test
     fun textHelpersRespectTheTeletextGrid() {
         assertEquals("13ª", ordinal(13))
-        assertEquals(COLUMNS, center("SARDATEXT").length)
-        assertTrue(center("SARDATEXT").trimStart().startsWith("SARDATEXT"))
+        val centered = center("SARDATEXT")
+        assertTrue(centered.length <= COLUMNS)
+        assertEquals("SARDATEXT", centered.trim())
+        assertEquals((COLUMNS - "SARDATEXT".length) / 2, centered.indexOf("SARDATEXT"))
 
         val wrapped = wrap("una due tre quattro cinque", width = 10, maxLines = 2)
         assertEquals(2, wrapped.size)
