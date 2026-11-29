@@ -138,7 +138,7 @@ fun formatStamp(value: String?): String {
 
 fun formatClock(value: LocalDateTime): String = value.format(CLOCK_FORMAT)
 
-fun ordinal(number: Int): String = "$numberª"
+fun ordinal(number: Int): String = "${number}ª"
 
 fun center(text: String, width: Int = COLUMNS): String {
     val visible = text.take(width)
