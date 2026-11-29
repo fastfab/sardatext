@@ -18,6 +18,7 @@ Python e pubblicati come un unico `snapshot.json` statico.
 - Pubblicazione su GitHub Pages tramite deploy nativo da Actions.
 - App Android completa: pagine `100`-`888`, sottopagine, keypad a tre cifre,
   swipe, cache locale e fallback offline.
+- Test JVM di layout, fasttext e stati dell'app eseguiti nella CI.
 - Refresh dello snapshot all'apertura e al rientro dopo almeno 60 secondi.
 - Build APK su GitHub Actions; nessuna API a pagamento e nessun segreto
   nell'app.
@@ -114,6 +115,7 @@ Requisiti locali: JDK 17+ e Android SDK. La build ufficiale avviene su GitHub
 Actions (runner x86_64), perché l'ambiente di sviluppo attuale è ARM64.
 
 ```bash
+./gradlew :app:testDebugUnitTest
 ./gradlew :app:assembleDebug
 ```
 
