@@ -117,5 +117,9 @@ I nomi brevi per la griglia 40×25 sono in `TEAM_SHORT_NAMES`, ad esempio
 - Wikipedia: CC BY-SA; crediti nella pagina `888`.
 - Diario Sportivo: utilizzato per uso personale. Prima di una pubblicazione
   sullo store va verificato o concordato l'uso dei contenuti.
+- Font Bedstead: pubblico dominio / CC0 1.0, basato sul generatore Teletext
+  SAA5050. Attribuzione e riferimenti in
+  [`licenses/bedstead.txt`](licenses/bedstead.txt); crediti anche nella pagina
+  `888`.
 - Nessun logo di club, nessun marchio Rai/Televideo: solo testo e colori.
 - Nessuna chiave API o credenziale è presente nel repository o nell'APK.

@@ -7,7 +7,7 @@
 ```
 
 Le pagine `215`, `250` e `257` hanno due sottopagine, raggiungibili con swipe
-verticale o con i tasti su/giù.
+verticale, con il fasttext `1/2 SU/GIU` o con i link nella pagina.
 
 ## Dettaglio
 
@@ -32,13 +32,33 @@ verticale o con i tasti su/giù.
 
 - Swipe orizzontale: pagina principale precedente/successiva.
 - Swipe verticale: sottopagina precedente/successiva.
-- Keypad a tre cifre con `OK` e `C`; `215` apre `215/1`.
-- Fasttext contestuali in fondo alla pagina.
-- Tap sulla testata: apre il keypad.
-- Tap sull'orario: forza il refresh dello snapshot.
-- Tastiera fisica e D-pad supportati.
+- Tap sul numero di pagina nella testata (`P202`) o sul fasttext `123`: apre il
+  keypad a tre cifre.
+- Nel keypad, la pagina viene aperta appena vengono digitate tre cifre; `C`
+  cancella, `X` chiude. Non c'è un tasto OK separato.
+- Fasttext in fondo alla pagina: `<precedente`, `successiva>`, `100 INDICE` (o
+  `1/2 SU/GIU`), `123`.
+- Tap sui numeri di pagina dell'indice e sui link `CLASSIFICA`, `PROSSIMO
+  TURNO`, `SOTTOPAGINA 2`: apre la pagina o la sottopagina indicata.
+- Tap sull'orario nella testata: forza il refresh dello snapshot.
+- Dalla pagina `100`, in caso di errore, `TOCCA QUI PER RIPROVARE` ripete il
+  download.
 
 ## Evidenziazione
 
-Le squadre sarde sono marcate con `*` e un colore dedicato in tutte le pagine di
-campionato. La legenda `* = SQUADRA SARDA` compare nella `100`, `250` e `257`.
+Le squadre sarde sono colorate in giallo nella classifica e nella pagina `250`.
+La legenda `V VITTORIA N PAREGGIO P SCONFITTA` compare nella `250/1`.
+
+## Stati dei dati
+
+- `AGGIORNATO`: snapshot scaricato e tutte le fonti sono fresche.
+- `ALCUNE FONTI NON AGGIORNATE`: lo snapshot contiene almeno una competizione
+  `stale`, aggiornata con l'ultimo dato valido.
+- `DATI IN CACHE`: l'app mostra la copia locale; il refresh è in corso o non è
+  disponibile la rete.
+- `DATI IN CACHE - OFFLINE`: il download è fallito e l'app usa la cache.
+- `DATI NON DISPONIBILI`: non c'è né rete né cache; la pagina `100` permette di
+  riprovare.
+
+Il refresh avviene all'apertura e, se l'app resta in background per almeno 60
+secondi, al rientro. Non c'è un aggiornamento minuto per minuto.

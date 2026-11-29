@@ -1,0 +1,19 @@
+Bedstead
+========
+
+Font: Bedstead
+Autore: Ben Harris
+Licenza: pubblico dominio / CC0 1.0 Universal (SPDX: CC0-1.0)
+Sito: https://bjh21.me.uk/bedstead/
+File usato: app/src/main/res/font/bedstead.otf
+
+Bedstead è una famiglia di font outline basata sui caratteri prodotti
+dai generatori Teletext Mullard SAA5050 (MODE 7). Il programma che
+genera il font e i glifi nuovi sono stati rilasciati nel pubblico
+dominio; la pagina ufficiale del progetto dichiara la licenza CC0-1.0.
+
+Testo legale della licenza:
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Il font è usato senza modifiche al disegno dei glifi. SARDATEXT non è
+associato a Ben Harris, alla BBC, alla Rai o a Televideo.

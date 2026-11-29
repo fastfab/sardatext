@@ -9,15 +9,18 @@ Python e pubblicati come un unico `snapshot.json` statico.
 
 - Feed dati: <https://fastfab.github.io/sardatext/snapshot.json>
 - Stato del feed: <https://fastfab.github.io/sardatext/>
-- APK debug: [release `v0.1.0`](https://github.com/fastfab/sardatext/releases/download/v0.1.0/sardatext-debug.apk)
+- APK debug: [release `v0.2.0`](https://github.com/fastfab/sardatext/releases/download/v0.2.0/sardatext-debug.apk)
 
 ## Stato
 
 - Pipeline dati implementata e coperta da test con fixture congelate.
 - Aggiornamento automatico ogni 15 minuti tramite GitHub Actions.
 - Pubblicazione su GitHub Pages tramite deploy nativo da Actions.
-- App Android: scaffold con pagina `100`; le pagine di campionato e il
-  caricamento dello snapshot sono la fase successiva.
+- App Android completa: pagine `100`-`888`, sottopagine, keypad a tre cifre,
+  swipe, cache locale e fallback offline.
+- Refresh dello snapshot all'apertura e al rientro dopo almeno 60 secondi.
+- Build APK su GitHub Actions; nessuna API a pagamento e nessun segreto
+  nell'app.
 
 ## Struttura
 
@@ -56,6 +59,18 @@ La sequenza orizzontale è:
 ```
 
 Dettagli in [`docs/pages.md`](docs/pages.md).
+
+## App
+
+- Griglia Teletext 40×25 disegnata su Canvas con font Bedstead.
+- Swipe orizzontale tra le pagine, verticale tra le sottopagine.
+- Keypad a tre cifre: si apre dal numero di pagina nella testata o dal fasttext
+  `123`; la pagina cambia appena digitate tre cifre.
+- Tap sulle fasttext e sui numeri di pagina dell'indice.
+- Snapshot scaricato da GitHub Pages e salvato in `filesDir`; se la rete manca,
+  l'app usa la cache e lo segnala.
+- Refresh all'apertura e al rientro dopo almeno 60 secondi; tap sull'orario
+  nella testata per aggiornare subito.
 
 ## Dati
 
@@ -112,4 +127,6 @@ python3 -m venv .venv
 
 Il codice dell'app non ha ancora una licenza esplicita. I contenuti delle fonti
 mantengono le rispettive licenze; i crediti sono nella pagina `888` dell'app.
+Il font Bedstead è pubblico dominio / CC0 1.0: attribuzione in
+[`docs/licenses/bedstead.txt`](docs/licenses/bedstead.txt).
 Nessun logo di club, nessun marchio Rai/Televideo: solo testo e colori.
