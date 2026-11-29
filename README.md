@@ -72,6 +72,19 @@ Dettagli in [`docs/pages.md`](docs/pages.md).
 - Refresh all'apertura e al rientro dopo almeno 60 secondi; tap sull'orario
   nella testata per aggiornare subito.
 
+## Installazione (sideload)
+
+1. Scarica `sardatext-debug.apk` dalla
+   [release `v0.2.0`](https://github.com/fastfab/sardatext/releases/download/v0.2.0/sardatext-debug.apk).
+2. Sul telefono consenti l'installazione da fonti sconosciute per il browser o
+   il file manager.
+3. Apri SARDATEXT: al primo avvio serve la rete per scaricare lo snapshot; poi
+   l'app usa anche la cache locale.
+
+L'APK è firmato con la chiave debug di Android, richiede Android 8.0 o
+successivo e non è pubblicato sul Play Store. Firma di release e scheda dello
+store sono i passi successivi.
+
 ## Dati
 
 - Serie A, Serie B, Serie C Girone B: Wikipedia (CC BY-SA).
