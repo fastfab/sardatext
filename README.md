@@ -9,7 +9,7 @@ Python e pubblicati come un unico `snapshot.json` statico.
 
 - Feed dati: <https://fastfab.github.io/sardatext/snapshot.json>
 - Stato del feed: <https://fastfab.github.io/sardatext/>
-- APK debug: [release `v0.3.0`](https://github.com/fastfab/sardatext/releases/download/v0.3.0/sardatext-debug.apk)
+- APK debug: [release `v0.3.1`](https://github.com/fastfab/sardatext/releases/download/v0.3.1/sardatext-debug.apk)
 
 ## Stato
 
@@ -73,6 +73,7 @@ Dettagli in [`docs/pages.md`](docs/pages.md).
 - Keypad a due modalità: tre cifre per la pagina, una cifra per la sottopagina
   (si adatta al numero di sottopagine disponibili); invio automatico.
 - Tap sulle fasttext e sui numeri di pagina dell'indice.
+- Classifiche con punti prima delle partite giocate e colonne `G V N P GF GS`.
 - Snapshot scaricato da GitHub Pages e salvato in `filesDir`; se la rete manca,
   l'app usa la cache e lo segnala.
 - Refresh all'apertura e al rientro dopo almeno 60 secondi; tap sull'orario
@@ -81,7 +82,7 @@ Dettagli in [`docs/pages.md`](docs/pages.md).
 ## Installazione (sideload)
 
 1. Scarica `sardatext-debug.apk` dalla
-   [release `v0.3.0`](https://github.com/fastfab/sardatext/releases/download/v0.3.0/sardatext-debug.apk).
+   [release `v0.3.1`](https://github.com/fastfab/sardatext/releases/download/v0.3.1/sardatext-debug.apk).
 2. Sul telefono consenti l'installazione da fonti sconosciute per il browser o
    il file manager.
 3. Apri SARDATEXT: al primo avvio serve la rete per scaricare lo snapshot; poi

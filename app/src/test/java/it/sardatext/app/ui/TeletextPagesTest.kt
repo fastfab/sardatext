@@ -142,6 +142,27 @@ class TeletextPagesTest {
     }
 
     @Test
+    fun standingsShowGoalsForAndAgainstWithPointsBeforePlayed() {
+        val page = buildTeletextPage(ready, 203, 1, now)
+        val lines = page.lines.map { line ->
+            line.spans.joinToString("") { it.text }
+        }
+
+        val header = lines.first { "GF" in it && "GS" in it }
+        assertEquals(
+            listOf("#", "SQUADRA", "PT", "G", "V", "N", "P", "GF", "GS"),
+            header.trim().split(Regex("\\s+")),
+        )
+        assertTrue("DR" !in header)
+
+        val first = lines.first { "SQUADRA 01" in it }
+        assertEquals(
+            listOf("1", "SQUADRA", "01", "24", "13", "7", "3", "3", "20", "10"),
+            first.trim().split(Regex("\\s+")),
+        )
+    }
+
+    @Test
     fun creditsListSourcesAndFont() {
         val page = buildTeletextPage(ready, 888, 1, now)
         val text = page.lines.flatMap { it.spans }.joinToString("\n") { it.text }

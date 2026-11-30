@@ -518,9 +518,12 @@ private fun fixtureLine(match: Match): TeletextLine {
 
 private fun standingsColumns(): TeletextLine {
     val text = buildString {
-        append("  ")
-        append("#".padEnd(3))
+        append(" ")
+        append("#".padStart(2))
+        append(" ")
         append("SQUADRA".padEnd(13))
+        append("PT".padStart(3))
+        append(" ")
         append("G".padStart(2))
         append(" ")
         append("V".padStart(2))
@@ -529,9 +532,9 @@ private fun standingsColumns(): TeletextLine {
         append(" ")
         append("P".padStart(2))
         append(" ")
-        append("DR".padStart(3))
+        append("GF".padStart(3))
         append(" ")
-        append("PT".padStart(3))
+        append("GS".padStart(3))
     }
     return ttText(text, TtColor.Cyan)
 }
@@ -548,19 +551,21 @@ private fun standingLine(standing: Standing): TeletextLine {
         append(" ")
         append(standing.lost.toString().padStart(2))
         append(" ")
-        append(standing.goalDifference.toString().padStart(3))
+        append(standing.goalsFor.toString().padStart(3))
+        append(" ")
+        append(standing.goalsAgainst.toString().padStart(3))
     }
     return ttLine(
-        TeletextSpan("  ", TtColor.White),
+        TeletextSpan(" ", TtColor.White),
         TeletextSpan(rank, TtColor.Cyan),
         TeletextSpan(" ", TtColor.White),
         TeletextSpan(
             text = name,
             color = if (standing.sardinian) TtColor.Yellow else TtColor.White,
         ),
-        TeletextSpan(stats, TtColor.White),
-        TeletextSpan(" ", TtColor.White),
         TeletextSpan(standing.points.toString().padStart(3), TtColor.Yellow),
+        TeletextSpan(" ", TtColor.White),
+        TeletextSpan(stats, TtColor.White),
     )
 }
 
