@@ -152,6 +152,28 @@ class TeletextPagesTest {
     }
 
     @Test
+    fun keypadDigitCountDependsOnPageOrSubpage() {
+        assertEquals(3, keypadDigitCount(TeletextKeypadMode.Page, subpageCount = 2))
+        assertEquals(1, keypadDigitCount(TeletextKeypadMode.Subpage, subpageCount = 2))
+        assertEquals(2, keypadDigitCount(TeletextKeypadMode.Subpage, subpageCount = 12))
+    }
+
+    @Test
+    fun keypadOnlyAcceptsAvailableTargets() {
+        assertEquals(202, keypadTarget(TeletextKeypadMode.Page, "202", subpageCount = 2))
+        assertNull(keypadTarget(TeletextKeypadMode.Page, "999", subpageCount = 2))
+        assertNull(keypadTarget(TeletextKeypadMode.Page, "20", subpageCount = 2))
+
+        assertEquals(1, keypadTarget(TeletextKeypadMode.Subpage, "1", subpageCount = 2))
+        assertEquals(2, keypadTarget(TeletextKeypadMode.Subpage, "2", subpageCount = 2))
+        assertNull(keypadTarget(TeletextKeypadMode.Subpage, "3", subpageCount = 2))
+        assertNull(keypadTarget(TeletextKeypadMode.Subpage, "0", subpageCount = 2))
+        assertNull(keypadTarget(TeletextKeypadMode.Subpage, "1", subpageCount = 12))
+
+        assertEquals(12, keypadTarget(TeletextKeypadMode.Subpage, "12", subpageCount = 12))
+    }
+
+    @Test
     fun unavailablePageIsCenteredAndHasNoActions() {
         val page = buildTeletextPage(ready, 999, 1, now)
         assertEquals("PAGINA NON DISPONIBILE", page.title)

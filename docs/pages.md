@@ -7,7 +7,8 @@
 ```
 
 Le pagine `215`, `250` e `257` hanno due sottopagine, raggiungibili con swipe
-verticale, con il fasttext `1/2 SU/GIU` o con i link nella pagina.
+verticale, dal tastierino della barra inferiore, con il fasttext `1/2 SU/GIU` o
+con i link nella pagina.
 
 ## Dettaglio
 
@@ -30,11 +31,16 @@ verticale, con il fasttext `1/2 SU/GIU` o con i link nella pagina.
 
 ## Navigazione
 
+- La griglia 40×25 occupa tutto lo spazio sopra la barra inferiore; in portrait
+  il testo si estende in altezza fino ai bordi.
 - Swipe orizzontale: pagina principale precedente/successiva.
 - Swipe verticale: sottopagina precedente/successiva.
+- Barra inferiore: mostra `PAGINA nnn` e `SOTTOPAGINA n/m`. Tap sulla pagina
+  apre il tastierino a tre cifre; tap sulla sottopagina apre il tastierino
+  ridotto, con una cifra per le pagine che ne hanno al massimo nove.
 - Tap sul numero di pagina nella testata (`P202`) o sul fasttext `123`: apre il
-  keypad a tre cifre.
-- Nel keypad, la pagina viene aperta appena vengono digitate tre cifre; `C`
+  keypad delle pagine.
+- Nel keypad il numero viene aperto appena digitate le cifre necessarie; `C`
   cancella, `X` chiude. Non c'è un tasto OK separato.
 - Fasttext in fondo alla pagina: `<precedente`, `successiva>`, `100 INDICE` (o
   `1/2 SU/GIU`), `123`.

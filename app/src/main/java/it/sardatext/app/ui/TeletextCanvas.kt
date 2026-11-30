@@ -24,7 +24,6 @@ import androidx.compose.ui.unit.dp
 import androidx.core.content.res.ResourcesCompat
 import it.sardatext.app.R
 import kotlin.math.abs
-import kotlin.math.min
 
 enum class SwipeDirection {
     Left,
@@ -36,9 +35,10 @@ enum class SwipeDirection {
 /**
  * Disegna una pagina Teletext 40×25.
  *
- * La griglia mantiene il rapporto del carattere Teletext e viene centrata:
- * su schermi molto alti restano bande nere sopra e sotto, come su un TV.
- * Il tap sulle fasttext viene risolto con la stessa geometria del disegno.
+ * La griglia occupa tutto lo spazio disponibile: le 40 colonne si dividono la
+ * larghezza e le 25 righe l'altezza, così su un telefono in portrait il testo
+ * arriva ai bordi dello schermo. Il tap sulle fasttext usa la stessa geometria
+ * del disegno.
  */
 @Composable
 fun TeletextCanvas(
@@ -61,13 +61,10 @@ fun TeletextCanvas(
         val widthPx = with(density) { maxWidth.toPx() }
         val heightPx = with(density) { maxHeight.toPx() }
 
-        val cellHeight = min(
-            heightPx / ROWS,
-            widthPx / COLUMNS / CELL_ASPECT,
-        )
-        val cellWidth = cellHeight * CELL_ASPECT
-        val originX = (widthPx - cellWidth * COLUMNS) / 2f
-        val originY = (heightPx - cellHeight * ROWS) / 2f
+        val cellWidth = widthPx / COLUMNS
+        val cellHeight = heightPx / ROWS
+        val originX = 0f
+        val originY = 0f
 
         Canvas(
             modifier = Modifier

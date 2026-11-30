@@ -29,30 +29,40 @@ import androidx.compose.ui.window.DialogProperties
 
 @Composable
 fun TeletextKeypad(
+    mode: TeletextKeypadMode,
     currentPage: Int,
+    currentSubpage: Int,
+    subpageCount: Int,
     onDismiss: () -> Unit,
     onGoToPage: (Int) -> Unit,
+    onGoToSubpage: (Int) -> Unit,
 ) {
-    var digits by remember { mutableStateOf("") }
-    var error by remember { mutableStateOf<String?>(null) }
+    var digits by remember(mode) { mutableStateOf("") }
+    var error by remember(mode) { mutableStateOf<String?>(null) }
+    val digitCount = keypadDigitCount(mode, subpageCount)
 
     fun submit() {
-        if (digits.length != 3) return
-        val target = digits.toIntOrNull()
-        if (target != null && target in PAGE_SEQUENCE) {
-            onGoToPage(target)
-            onDismiss()
-        } else {
-            error = "PAGINA NON DISPONIBILE"
+        val target = keypadTarget(mode, digits, subpageCount)
+        if (target == null) {
+            error = when (mode) {
+                TeletextKeypadMode.Page -> "PAGINA NON DISPONIBILE"
+                TeletextKeypadMode.Subpage -> "SOTTOPAGINA NON DISPONIBILE"
+            }
             digits = ""
+            return
         }
+        when (mode) {
+            TeletextKeypadMode.Page -> onGoToPage(target)
+            TeletextKeypadMode.Subpage -> onGoToSubpage(target)
+        }
+        onDismiss()
     }
 
     fun pressDigit(value: Char) {
         error = null
-        if (digits.length >= 3) digits = ""
+        if (digits.length >= digitCount) digits = ""
         digits += value
-        submit()
+        if (digits.length == digitCount) submit()
     }
 
     Dialog(
@@ -68,17 +78,26 @@ fun TeletextKeypad(
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             BasicText(
-                text = "DIGITA LA PAGINA",
+                text = when (mode) {
+                    TeletextKeypadMode.Page -> "DIGITA LA PAGINA"
+                    TeletextKeypadMode.Subpage -> "DIGITA LA SOTTOPAGINA"
+                },
                 style = keypadStyle(TtColor.Yellow, 18),
             )
             Spacer(Modifier.height(10.dp))
             BasicText(
-                text = digits.padEnd(3, '_').toCharArray().joinToString(" "),
+                text = digits.padEnd(digitCount, '_')
+                    .toCharArray()
+                    .joinToString(" "),
                 style = keypadStyle(TtColor.Cyan, 34),
             )
             Spacer(Modifier.height(6.dp))
             BasicText(
-                text = error ?: "PAGINA CORRENTE $currentPage",
+                text = error ?: when (mode) {
+                    TeletextKeypadMode.Page -> "PAGINA CORRENTE $currentPage"
+                    TeletextKeypadMode.Subpage ->
+                        "SOTTOPAGINA CORRENTE $currentSubpage/$subpageCount"
+                },
                 style = keypadStyle(
                     if (error != null) TtColor.Red else TtColor.Green,
                     12,

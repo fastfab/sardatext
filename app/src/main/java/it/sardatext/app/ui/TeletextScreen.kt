@@ -2,8 +2,12 @@ package it.sardatext.app.ui
 
 import androidx.activity.ComponentActivity
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -38,7 +42,13 @@ fun TeletextScreen() {
     var page by rememberSaveable { mutableIntStateOf(100) }
     var subpage by rememberSaveable { mutableIntStateOf(1) }
     var keypadOpen by rememberSaveable { mutableStateOf(false) }
+    var keypadMode by rememberSaveable { mutableStateOf(TeletextKeypadMode.Page) }
     var now by remember { mutableStateOf(LocalDateTime.now()) }
+
+    fun openKeypad(mode: TeletextKeypadMode) {
+        keypadMode = mode
+        keypadOpen = true
+    }
 
     // Orologio del Teletext: si aggiorna, i dati no.
     LaunchedEffect(Unit) {
@@ -114,10 +124,11 @@ fun TeletextScreen() {
         buildTeletextPage(state, page, subpage, now)
     }
 
-    Box(
+    Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color.Black),
+            .background(Color.Black)
+            .windowInsetsPadding(WindowInsets.safeDrawing),
     ) {
         TeletextCanvas(
             page = pageModel,
@@ -127,7 +138,7 @@ fun TeletextScreen() {
                         page = action.number
                         subpage = 1
                     }
-                    TeletextAction.Keypad -> keypadOpen = true
+                    TeletextAction.Keypad -> openKeypad(TeletextKeypadMode.Page)
                     TeletextAction.Refresh -> refreshToken += 1
                     is TeletextAction.Subpage -> {
                         val count = subpageCount(page)
@@ -161,17 +172,33 @@ fun TeletextScreen() {
                     }
                 }
             },
+            modifier = Modifier
+                .weight(1f)
+                .fillMaxWidth(),
         )
+        TeletextStatusBar(
+            page = pageModel.number,
+            subpage = pageModel.subpage,
+            subpageCount = pageModel.subpageCount,
+            onPageClick = { openKeypad(TeletextKeypadMode.Page) },
+            onSubpageClick = { openKeypad(TeletextKeypadMode.Subpage) },
+        )
+    }
 
-        if (keypadOpen) {
-            TeletextKeypad(
-                currentPage = page,
-                onDismiss = { keypadOpen = false },
-                onGoToPage = { target ->
-                    page = target
-                    subpage = 1
-                },
-            )
-        }
+    if (keypadOpen) {
+        TeletextKeypad(
+            mode = keypadMode,
+            currentPage = pageModel.number,
+            currentSubpage = pageModel.subpage,
+            subpageCount = pageModel.subpageCount,
+            onDismiss = { keypadOpen = false },
+            onGoToPage = { target ->
+                page = target
+                subpage = 1
+            },
+            onGoToSubpage = { target ->
+                subpage = target.coerceIn(1, subpageCount(page))
+            },
+        )
     }
 }

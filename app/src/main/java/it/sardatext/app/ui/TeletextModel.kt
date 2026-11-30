@@ -11,9 +11,6 @@ const val COLUMNS = 40
 const val ROWS = 25
 const val BODY_ROWS = ROWS - 2
 
-/** Rapporto larghezza/altezza della cella, vicino al carattere Teletext. */
-const val CELL_ASPECT = 0.60f
-
 object TtColor {
     val Black = Color(0xFF000000)
     val Red = Color(0xFFFF0000)
@@ -30,6 +27,37 @@ sealed interface TeletextAction {
     data object Keypad : TeletextAction
     data object Refresh : TeletextAction
     data class Subpage(val delta: Int) : TeletextAction
+}
+
+/** Cosa si sta digitando nel tastierino: una pagina o una sottopagina. */
+enum class TeletextKeypadMode {
+    Page,
+    Subpage,
+}
+
+/** Quante cifre servono per completare la digitazione. */
+fun keypadDigitCount(mode: TeletextKeypadMode, subpageCount: Int): Int =
+    if (mode == TeletextKeypadMode.Page) {
+        3
+    } else {
+        subpageCount.toString().length.coerceAtLeast(1)
+    }
+
+/**
+ * Converte le cifre digitate nel numero selezionato.
+ * Restituisce `null` se l'input è incompleto o non disponibile.
+ */
+fun keypadTarget(
+    mode: TeletextKeypadMode,
+    digits: String,
+    subpageCount: Int,
+): Int? {
+    if (digits.length != keypadDigitCount(mode, subpageCount)) return null
+    val value = digits.toIntOrNull() ?: return null
+    return when (mode) {
+        TeletextKeypadMode.Page -> value.takeIf { it in PAGE_SEQUENCE }
+        TeletextKeypadMode.Subpage -> value.takeIf { it in 1..subpageCount }
+    }
 }
 
 data class TeletextSpan(

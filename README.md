@@ -9,7 +9,7 @@ Python e pubblicati come un unico `snapshot.json` statico.
 
 - Feed dati: <https://fastfab.github.io/sardatext/snapshot.json>
 - Stato del feed: <https://fastfab.github.io/sardatext/>
-- APK debug: [release `v0.2.0`](https://github.com/fastfab/sardatext/releases/download/v0.2.0/sardatext-debug.apk)
+- APK debug: [release `v0.3.0`](https://github.com/fastfab/sardatext/releases/download/v0.3.0/sardatext-debug.apk)
 
 ## Stato
 
@@ -18,6 +18,8 @@ Python e pubblicati come un unico `snapshot.json` statico.
 - Pubblicazione su GitHub Pages tramite deploy nativo da Actions.
 - App Android completa: pagine `100`-`888`, sottopagine, keypad a tre cifre,
   swipe, cache locale e fallback offline.
+- Griglia Teletext a piena altezza in portrait e barra inferiore con pagina e
+  sottopagina correnti; tap sulla barra per digitare pagina o sottopagina.
 - Test JVM di layout, fasttext e stati dell'app eseguiti nella CI.
 - Refresh dello snapshot all'apertura e al rientro dopo almeno 60 secondi.
 - Build APK su GitHub Actions; nessuna API a pagamento e nessun segreto
@@ -63,10 +65,13 @@ Dettagli in [`docs/pages.md`](docs/pages.md).
 
 ## App
 
-- Griglia Teletext 40×25 disegnata su Canvas con font Bedstead.
+- Griglia Teletext 40×25 disegnata su Canvas con font Bedstead, a piena
+  larghezza e piena altezza in portrait.
 - Swipe orizzontale tra le pagine, verticale tra le sottopagine.
-- Keypad a tre cifre: si apre dal numero di pagina nella testata o dal fasttext
-  `123`; la pagina cambia appena digitate tre cifre.
+- Barra inferiore con pagina e sottopagina correnti: tap sulla pagina o sulla
+  sottopagina per aprire il tastierino e digitare il numero.
+- Keypad a due modalità: tre cifre per la pagina, una cifra per la sottopagina
+  (si adatta al numero di sottopagine disponibili); invio automatico.
 - Tap sulle fasttext e sui numeri di pagina dell'indice.
 - Snapshot scaricato da GitHub Pages e salvato in `filesDir`; se la rete manca,
   l'app usa la cache e lo segnala.
@@ -76,7 +81,7 @@ Dettagli in [`docs/pages.md`](docs/pages.md).
 ## Installazione (sideload)
 
 1. Scarica `sardatext-debug.apk` dalla
-   [release `v0.2.0`](https://github.com/fastfab/sardatext/releases/download/v0.2.0/sardatext-debug.apk).
+   [release `v0.3.0`](https://github.com/fastfab/sardatext/releases/download/v0.3.0/sardatext-debug.apk).
 2. Sul telefono consenti l'installazione da fonti sconosciute per il browser o
    il file manager.
 3. Apri SARDATEXT: al primo avvio serve la rete per scaricare lo snapshot; poi
