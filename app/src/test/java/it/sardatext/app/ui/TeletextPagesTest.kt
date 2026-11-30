@@ -149,11 +149,12 @@ class TeletextPagesTest {
         }
 
         val header = lines.first { "GF" in it && "GS" in it }
+        val headerTokens = header.trim().split(Regex("\\s+"))
         assertEquals(
             listOf("#", "SQUADRA", "PT", "G", "V", "N", "P", "GF", "GS"),
-            header.trim().split(Regex("\\s+")),
+            headerTokens,
         )
-        assertTrue("DR" !in header)
+        assertTrue("DR" !in headerTokens)
 
         val first = lines.first { "SQUADRA 01" in it }
         assertEquals(
