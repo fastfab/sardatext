@@ -155,12 +155,22 @@ class TeletextPagesTest {
             headerTokens,
         )
         assertTrue("DR" !in headerTokens)
+        assertEquals(39, header.length)
+        assertEquals(16, header.indexOf("PT"))
+        assertEquals(21, header.indexOf("G"))
+        assertEquals(33, header.indexOf("GF"))
+        assertEquals(37, header.indexOf("GS"))
 
         val first = lines.first { "SQUADRA 01" in it }
         assertEquals(
             listOf("1", "SQUADRA", "01", "24", "13", "7", "3", "3", "20", "10"),
             first.trim().split(Regex("\\s+")),
         )
+        assertEquals(39, first.length)
+        assertEquals(16, first.indexOf("24"))
+        assertEquals(20, first.indexOf("13"))
+        assertEquals(33, first.indexOf("20"))
+        assertEquals(37, first.indexOf("10"))
     }
 
     @Test

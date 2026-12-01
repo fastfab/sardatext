@@ -9,7 +9,7 @@ Python e pubblicati come un unico `snapshot.json` statico.
 
 - Feed dati: <https://fastfab.github.io/sardatext/snapshot.json>
 - Stato del feed: <https://fastfab.github.io/sardatext/>
-- APK debug: [release `v0.3.1`](https://github.com/fastfab/sardatext/releases/download/v0.3.1/sardatext-debug.apk)
+- APK debug: [release `v0.3.2`](https://github.com/fastfab/sardatext/releases/download/v0.3.2/sardatext-debug.apk)
 
 ## Stato
 
@@ -82,7 +82,7 @@ Dettagli in [`docs/pages.md`](docs/pages.md).
 ## Installazione (sideload)
 
 1. Scarica `sardatext-debug.apk` dalla
-   [release `v0.3.1`](https://github.com/fastfab/sardatext/releases/download/v0.3.1/sardatext-debug.apk).
+   [release `v0.3.2`](https://github.com/fastfab/sardatext/releases/download/v0.3.2/sardatext-debug.apk).
 2. Sul telefono consenti l'installazione da fonti sconosciute per il browser o
    il file manager.
 3. Apri SARDATEXT: al primo avvio serve la rete per scaricare lo snapshot; poi
